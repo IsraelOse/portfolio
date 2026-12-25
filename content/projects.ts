@@ -217,6 +217,7 @@ export const projects: Project[] = [
       'The random forest reached a test ROC-AUC of 0.720.',
     ],
     limits: 'Random forest recall was 0.220 on the test set, so many failures are missed. The findings show association, not cause.',
+    myPart: 'Carried out the project from start to finish: data preparation, statistical tests, models and report. Teammates reviewed the work for quality.',
     visuals: [
       { src: '/images/calgary-type.webp', alt: 'Bar chart of failure rate by inspection type, highest for gas final at 82.4%', caption: 'Failure rate by inspection type', chart: true },
       { src: '/images/calgary-zone.webp', alt: 'Bar chart showing similar failure rates across four city zones, from 36.3% to 38.1%', caption: 'Failure rate by zone', chart: true },

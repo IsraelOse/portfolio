@@ -8,8 +8,8 @@ export const site = {
   timeZone: 'America/Toronto',
   timeZoneLabel: 'Ontario',
   github: 'https://github.com/IsraelOse',
-  linkedin: null as string | null,
-  email: null as string | null,
+  linkedin: 'https://www.linkedin.com/in/IsraelObokohwo' as string | null,
+  email: 'israelobokohwo@gmail.com' as string | null,
   /** File in public/, for example '/resume.pdf'. */
   resumePdf: null as string | null,
   /** File in public/images/, for example '/images/photo.webp'. */
