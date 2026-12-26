@@ -3,6 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Diagram } from '@/components/Diagram';
 import { ExternalLink } from '@/components/ExternalLink';
+import { Icon } from '@/components/Icon';
+import { PageContents } from '@/components/PageContents';
+import { ProjectCard } from '@/components/ProjectCard';
+import { Stats } from '@/components/Stats';
 import { featuredProjects, repoUrl } from '@/content/projects';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,35 +24,54 @@ export default async function CaseStudy({ params }: Props) {
   const index = featuredProjects.findIndex((x) => x.slug === slug);
   if (index < 0) notFound();
   const p = featuredProjects[index];
-  const next = featuredProjects[(index + 1) % featuredProjects.length];
+  const related = [1, 2].map((n) => featuredProjects[(index + n) % featuredProjects.length]);
+  const [cover, ...shots] = p.visuals ?? [];
+  const contents = [
+    { id: 'glance', label: 'Project at a glance' },
+    p.problem && { id: 'question', label: 'The question' },
+    p.data && { id: 'data', label: 'The data' },
+    p.approach && { id: 'approach', label: 'The approach' },
+    p.findings && { id: 'findings', label: 'What came out' },
+    shots.length > 0 && { id: 'visuals', label: shots[0].chart ? 'More charts' : 'More dashboards' },
+    p.limits && { id: 'limits', label: 'Limits' },
+    { id: 'related', label: 'Related projects' },
+  ].filter((x) => !!x);
   return (
-    <article className="card page case">
-      <p className="back"><Link href="/projects/">All projects</Link></p>
-      <h1>{p.title}</h1>
-      <p className="lede">{p.summary}</p>
-      <ul className="badges">{p.badges.map((b) => <li key={b}>{b}</li>)}</ul>
-      <div className="actions">
-        <ExternalLink className="btn btn-primary" href={repoUrl(p)}>View the code</ExternalLink>
-        {p.liveUrl && <ExternalLink className="btn" href={p.liveUrl}>Open the app</ExternalLink>}
-      </div>
-      {p.diagram && <figure className="diagram"><Diagram kind={p.diagram} /><figcaption className="caption">{p.diagram === 'star' ? 'The star schema behind the report' : 'How data moves through the app'}</figcaption></figure>}
-      {p.visuals && <Shot {...p.visuals[0]} eager />}
+    <article className="page case">
+      <p className="back beside-nav"><Link href="/projects/"><Icon name="left" size={15} /> Back to projects</Link></p>
       <div className="case-grid">
-        <div className="prose">
-          {p.problem && <><h2>The question</h2><p>{p.problem}</p></>}
-          {p.data && <><h2>The data</h2><p>{p.data}</p></>}
-          {p.approach && <><h2>The approach</h2><ul>{p.approach.map((a) => <li key={a}>{a}</li>)}</ul></>}
-          {p.findings && <><h2>What came out</h2><ul>{p.findings.map((f) => <li key={f}>{f}</li>)}</ul></>}
-          {p.limits && <><h2>Limits</h2><p>{p.limits}</p></>}
+        <div className="case-body">
+          <h1 className="bar">{p.title}</h1>
+          <p className="lede">{p.summary}</p>
+          {cover && <Shot {...cover} eager />}
+          {p.diagram && <figure className="shot-figure"><div className="diagram"><Diagram kind={p.diagram} steps={p.steps} /></div><figcaption className="caption">{p.diagram === 'star' ? 'The star schema behind the report' : 'How data moves through the app'}</figcaption></figure>}
+          <section className="glance" id="glance">
+            <h2>Project at a glance</h2>
+            <dl>
+              <div><dt>Category</dt><dd>{p.categories.join(', ')}</dd></div>
+              {p.work && <div><dt>Type of project</dt><dd><ul className="pills pills-line"><li>{p.work}</li></ul></dd></div>}
+              {p.myPart && <div><dt>My contribution</dt><dd>{p.myPart}</dd></div>}
+              <div><dt>Scope</dt><dd>{p.badges.join(', ')}</dd></div>
+              <div><dt>Tools</dt><dd><ul className="pills pills-line">{p.tools.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
+              <div><dt>Code</dt><dd><ExternalLink href={repoUrl(p)}>github.com/IsraelOse/{p.repo}</ExternalLink></dd></div>
+              {p.liveUrl && <div><dt>Live</dt><dd><ExternalLink href={p.liveUrl}>Open the app</ExternalLink></dd></div>}
+            </dl>
+          </section>
+          {(p.problem || p.data) && (
+            <div className="rows">
+              {p.problem && <section id="question"><h2>The question</h2><p>{p.problem}</p></section>}
+              {p.data && <section id="data"><h2>The data</h2><p>{p.data}</p></section>}
+            </div>
+          )}
+          {p.stats && <Stats items={p.stats} />}
+          {p.approach && <section className="case-section" id="approach"><h2>The approach</h2><ul className="checks">{p.approach.map((a) => <li key={a}><Icon name="check" size={16} /><span>{a}</span></li>)}</ul></section>}
+          {p.findings && <section className="case-section" id="findings"><h2>What came out</h2><ul className="checks">{p.findings.map((f) => <li key={f}><Icon name="check" size={16} /><span>{f}</span></li>)}</ul></section>}
+          {shots.length > 0 && <section className="case-section" id="visuals"><h2>{shots[0].chart ? 'More charts' : 'More dashboards'}</h2>{shots.map((v) => <Shot key={v.src} {...v} />)}</section>}
+          {p.limits && <section className="case-section" id="limits"><h2>Limits</h2><p>{p.limits}</p></section>}
         </div>
-        <dl className="facts side">
-          {p.myPart && <div><dt>My part</dt><dd>{p.myPart}</dd></div>}
-          {p.work && <div><dt>Work type</dt><dd>{p.work} work</dd></div>}
-          <div><dt>Tools</dt><dd>{p.tools.join(', ')}</dd></div>
-        </dl>
+        <PageContents items={contents} />
       </div>
-      {p.visuals?.slice(1).map((v) => <Shot key={v.src} {...v} />)}
-      <p className="see-all"><Link href={`/projects/${next.slug}/`}>Next: {next.title}</Link></p>
+      <section className="case-section" id="related"><h2>Related projects</h2><div className="grid grid-2">{related.map((r) => <ProjectCard key={r.slug} project={r} />)}</div></section>
     </article>
   );
 }

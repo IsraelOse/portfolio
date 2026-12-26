@@ -11,10 +11,5 @@ export function Clock() {
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
-  return (
-    <p className="clock">
-      <span>Local time in {site.timeZoneLabel}</span>
-      <time>{now ?? '--:--:--'}</time>
-    </p>
-  );
+  return <p className="clock">Local time in {site.timeZoneLabel} <time>{now ?? '--:--:--'}</time></p>;
 }

@@ -20,3 +20,13 @@ Missing contact links, the resume PDF and unapproved projects are left out rathe
 
 ## 7. Publish only from GitHub Actions
 A Windows build of Next.js 16.5.3 saved the page-preload files under the wrong names, which caused 404 errors in the browser. Builds for the live site run on Linux.
+
+
+## 8. Profile sidebar and page panel
+From 1,100 pixels wide, the profile card is a sidebar that stays in view and each page sits in one white panel with the menu in its corner. Below that the profile folds into a bar, and on phones the menu moves to the bottom of the screen. The accent stays orange-gold.
+
+## 9. Contact form without a server
+GitHub Pages only serves files, so the form opens the visitor's email app with the message filled in. No message data passes through a third party.
+
+## 10. Tool logos
+Logos in `public/icons` come from Devicon (MIT) and Simple Icons (CC0). Neither has Tableau, Power BI or Excel, so those use plain line icons.

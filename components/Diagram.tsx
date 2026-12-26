@@ -1,7 +1,6 @@
 const dimensions = ['Date', 'Patient', 'Provider', 'Facility', 'Diagnosis', 'Procedure', 'Payer'];
-const steps = ['Price history', 'Prophet forecast', 'Portfolio weights', 'Supabase', 'Streamlit dashboard'];
 
-export function Diagram({ kind, compact = false }: { kind: 'star' | 'flow'; compact?: boolean }) {
+export function Diagram({ kind, steps = [], compact = false }: { kind: 'star' | 'flow'; steps?: string[]; compact?: boolean }) {
   if (kind === 'star') {
     return (
       <>
@@ -10,7 +9,7 @@ export function Diagram({ kind, compact = false }: { kind: 'star' | 'flow'; comp
       </>
     );
   }
-  if (compact) return <FlowThumb />;
+  if (compact) return <FlowThumb steps={steps} />;
   return <ol className="flow">{steps.map((s) => <li key={s}>{s}</li>)}</ol>;
 }
 
@@ -37,7 +36,7 @@ function Star({ className, w, h, rx, ry, box, fact }: { className: string; w: nu
 }
 
 /** Two rows, read left to right and then back, so every connector points at the next step. */
-function FlowThumb() {
+function FlowThumb({ steps }: { steps: string[] }) {
   const spots = [[90, 60], [260, 60], [430, 60], [430, 150], [225, 150]];
   return (
     <svg viewBox="0 0 520 210">

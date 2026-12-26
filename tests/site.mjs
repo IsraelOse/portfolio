@@ -30,7 +30,7 @@ const links = new Set();
 mkdirSync('test-results', { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chrome' });
-for (const [size, width, height] of [['desktop', 1280, 900], ['phone', 375, 812]]) {
+for (const [size, width, height] of [['desktop', 1440, 900], ['laptop', 1120, 800], ['tablet', 820, 1100], ['phone', 375, 812]]) {
   const page = await browser.newPage({ viewport: { width, height } });
   let current = '';
   const report = (text) => problems.push(`${size} ${current}: ${text}`);
@@ -64,16 +64,20 @@ for (const link of links) {
 const page = await browser.newPage();
 await page.goto(`${base}/projects/`, { waitUntil: 'networkidle' });
 const before = await page.textContent('.count');
-await page.click('.chips button:has-text("Forecasting")');
+await page.click('.tabs button:has-text("Forecasting")');
 if (before === (await page.textContent('.count'))) problems.push('project filter does not change the count');
 await page.goto(base, { waitUntil: 'networkidle' });
 await page.click('[role=tab]:nth-child(2)');
 await page.keyboard.press('ArrowRight');
 if (!(await page.getAttribute('[role=tab]:nth-child(3)', 'aria-selected').then((v) => v === 'true'))) problems.push('dashboard tabs ignore the arrow keys');
 
+await page.setViewportSize({ width: 375, height: 812 });
+await page.click('.profile-toggle');
+if (!(await page.isVisible('#profile-more'))) problems.push('the phone contact button does not open the details');
+
 await browser.close();
 server.close();
-console.log(`${pages.length} pages at 2 sizes, ${links.size} internal links`);
+console.log(`${pages.length} pages at 4 sizes, ${links.size} internal links`);
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

@@ -1,25 +1,23 @@
 import Link from 'next/link';
-import { ExternalLink } from './ExternalLink';
+import { projectLabels, repoUrl, type Project } from '@/content/projects';
 import { Diagram } from './Diagram';
-import { repoUrl, type Project } from '@/content/projects';
+import { ExternalLink } from './ExternalLink';
+import { Icon } from './Icon';
 
-export function ProjectCard({ project: p, level = 3 }: { project: Project; level?: 2 | 3 }) {
-  const H = `h${level}` as 'h2' | 'h3';
-  const image = p.visuals?.[0];
+export function ProjectCard({ project: p }: { project: Project }) {
+  const visual = p.visuals?.[0];
+  const image = visual?.src.replace('.webp', '-sm.webp') ?? p.thumb;
+  const [category, ...labels] = projectLabels(p);
   return (
-    <article className={`card project ${p.featured ? 'project-featured' : ''}`}>
-      {p.featured && (
-        <div className={`thumb ${image?.chart ? 'thumb-chart' : ''}`} aria-hidden="true">
-          {image ? <img src={image.src.replace('.webp', '-sm.webp')} alt="" loading="lazy" /> : p.diagram && <Diagram kind={p.diagram} compact />}
-        </div>
-      )}
-      <div className="project-body">
-        <p className="tags">{p.categories.join(' · ')}{p.work ? ` · ${p.work} work` : ''}</p>
-        <H>{p.featured ? <Link href={`/projects/${p.slug}/`} className="stretched">{p.title}</Link> : <ExternalLink href={repoUrl(p)} className="stretched">{p.title}</ExternalLink>}</H>
-        <p>{p.summary}</p>
-        <p className="tools-line">{p.tools.slice(0, 5).join(', ')}</p>
-        <p className="more" aria-hidden="true">{p.featured ? 'Read the case study' : 'View on GitHub'}</p>
+    <article className="card project">
+      <div className={`thumb ${visual?.chart || p.thumb ? 'thumb-chart' : ''}`} aria-hidden="true">
+        {image ? <img src={image} alt="" loading="lazy" /> : p.diagram && <Diagram kind={p.diagram} steps={p.steps} compact />}
       </div>
+      <ul className="pills"><li className="pill-accent">{category}</li>{labels.map((l) => <li key={l}>{l}</li>)}</ul>
+      <h3>{p.featured ? <Link href={`/projects/${p.slug}/`} className="stretched">{p.title}</Link> : <ExternalLink href={repoUrl(p)} className="stretched">{p.title}</ExternalLink>}</h3>
+      <p>{p.summary}</p>
+      <p className="outcome">{p.outcome ?? p.badges.join(' · ')}</p>
+      <p className="more" aria-hidden="true">{p.featured ? <>View project <Icon name="right" size={16} /></> : <><Icon name="github" size={15} /> View the code <Icon name="out" size={15} /></>}</p>
     </article>
   );
 }

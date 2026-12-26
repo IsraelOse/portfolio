@@ -15,18 +15,32 @@ export type Project = {
   approach?: string[];
   findings?: string[];
   limits?: string;
-  /** What Israel did. Leave out until he has confirmed it. */
+  /** What Israel did. Leave out until confirmed. */
   myPart?: string;
   /** Hidden projects are left out of the site entirely. */
   hidden?: boolean;
   visuals?: { src: string; alt: string; caption: string; chart?: boolean }[];
+  /** Headline figures, each stated in the project's repository. The first two show on the lead card. */
+  stats?: { value: string; label: string }[];
+  /** One-line result shown in bold on the card. */
+  outcome?: string;
+  /** Chart for the card when there is no case study. */
+  thumb?: string;
   diagram?: 'star' | 'flow';
+  /** Five short steps, needed when diagram is 'flow'. */
+  steps?: string[];
   liveUrl?: string;
 };
 
 export const projects: Project[] = [
   {
     slug: 'global-mobile-market',
+    stats: [
+      { value: '127%', label: 'quarterly revenue growth, 2022 Q1 to 2024 Q2 (simulated)' },
+      { value: '4.0%', label: 'forecast backtest error (MAPE)' },
+      { value: '39,960', label: 'simulated sales records' },
+    ],
+    outcome: 'Nine new models drove 74% of the first-half revenue increase (simulated)',
     repo: 'global-mobile-market-analytics-tableau',
     title: 'Global Mobile Market Analytics',
     categories: ['BI & dashboards', 'Forecasting', 'Statistics'],
@@ -64,6 +78,12 @@ export const projects: Project[] = [
   },
   {
     slug: 'healthcare-data-warehouse',
+    stats: [
+      { value: '1,500', label: 'encounters modelled' },
+      { value: '25', label: 'DAX measures written' },
+      { value: '24.9%', label: 'of discharge dates found unreliable and rebuilt' },
+    ],
+    outcome: 'Unreliable discharge dates rebuilt for 24.9% of encounters',
     repo: 'healthcare-data-warehouse-powerbi',
     title: 'Healthcare Data Warehouse',
     categories: ['Data engineering', 'BI & dashboards'],
@@ -122,7 +142,7 @@ export const projects: Project[] = [
       'Equal weighting had the highest observed annual growth rate, 10.04%, and Sharpe ratio, 0.4926.',
     ],
     limits: 'Industry portfolios are not directly tradable, trading costs are illustrative, and past performance does not guarantee future results. This is an academic prototype.',
-    hidden: true, // Waiting on Israel's part and on group and academic approval.
+    hidden: true,
     liveUrl: 'https://robust-portfolio-optimization.streamlit.app/',
     visuals: [
       { src: '/images/robust-wealth.webp', alt: 'Line chart of net wealth from 2000 to 2025 for five portfolio strategies on a log scale', caption: 'Net wealth by strategy, 2000 to 2025' },
@@ -130,6 +150,12 @@ export const projects: Project[] = [
   },
   {
     slug: 'bank-term-deposit',
+    stats: [
+      { value: '45,211', label: 'campaign records analyzed' },
+      { value: '2.67', label: 'lift when contacting the top 20%' },
+      { value: '565', label: 'subscribers reached, against about 212 at random' },
+    ],
+    outcome: 'Top 20% of the list reaches 565 subscribers, against about 212 at random',
     repo: 'bank-term-deposit-marketing',
     title: 'Bank Term Deposit Marketing',
     categories: ['Machine learning', 'Statistics', 'BI & dashboards'],
@@ -188,9 +214,16 @@ export const projects: Project[] = [
     ],
     limits: 'The repository reports no performance results. The project is for illustration only and is not financial advice.',
     diagram: 'flow',
+    steps: ['Price history', 'Prophet forecast', 'Portfolio weights', 'Supabase', 'Streamlit dashboard'],
   },
   {
     slug: 'calgary-building-inspections',
+    stats: [
+      { value: '~105,000', label: 'building inspections' },
+      { value: '0.720', label: 'random forest test ROC-AUC' },
+      { value: '1.4%', label: 'of model importance came from zone' },
+    ],
+    outcome: 'Inspection type and year matter far more than zone',
     repo: 'calgary-building-inspections',
     title: 'Calgary Building Inspections',
     categories: ['Statistics', 'Machine learning', 'Data engineering'],
@@ -225,6 +258,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'predictive-maintenance-classification',
+    thumb: '/images/predictive-sm.webp',
     repo: 'predictive-maintenance-classification',
     title: 'Predictive Maintenance Classification',
     categories: ['Machine learning', 'Data engineering'],
@@ -239,6 +273,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'production-distribution-optimization',
+    thumb: '/images/production-sm.webp',
     repo: 'production-distribution-optimization',
     title: 'Production and Distribution Optimization',
     categories: ['Optimization', 'Statistics'],
@@ -253,6 +288,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'online-retail',
+    thumb: '/images/retail-sm.webp',
     repo: 'customer-segmentation-online-retail',
     title: 'Online Retail Purchase Prediction',
     categories: ['Machine learning', 'Data engineering'],
@@ -267,6 +303,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'credit-default-risk',
+    thumb: '/images/credit-sm.webp',
     repo: 'credit-default-risk-prediction',
     title: 'Credit Default Risk Prediction',
     categories: ['Machine learning'],
@@ -281,6 +318,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nexstyle-marketing-analytics',
+    thumb: '/images/funnel-sm.webp',
     repo: 'nexstyle-marketing-analytics',
     title: 'NexStyle Marketing Analytics',
     categories: ['Statistics'],
@@ -295,6 +333,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'canada-ecommerce-pestel',
+    diagram: 'flow',
+    steps: ['Load indicators', 'Merge by month', 'Fill two gaps', 'Validate', 'Export dataset'],
     repo: 'canada-ecommerce-pestel',
     title: 'Canada E-commerce PESTEL Analysis',
     categories: ['Data engineering', 'Statistics'],
@@ -309,6 +349,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'customer-segmentation-r',
+    thumb: '/images/segments-sm.webp',
     repo: 'customer-segmentation-regression-R',
     title: 'Customer Segmentation and Sales Regression',
     categories: ['Machine learning', 'Statistics'],
@@ -323,6 +364,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'road-collision-analysis',
+    diagram: 'flow',
+    steps: ['Load records', 'Clean', 'Derive flags', 'Aggregate', 'Summary by force'],
     repo: 'road-collision-analysis',
     title: 'Road Collision Analysis',
     categories: ['Data engineering'],
@@ -337,6 +380,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'everfresh-chain-store',
+    diagram: 'flow',
+    steps: ['Extract', 'Validate', 'Transform', 'Analyse', 'Load tables'],
     repo: 'everfresh-chain-store',
     title: 'EverFresh Store Data Pipeline',
     categories: ['Data engineering'],
@@ -354,3 +399,15 @@ export const projects: Project[] = [
 export const visibleProjects = projects.filter((p) => !p.hidden);
 export const featuredProjects = visibleProjects.filter((p) => p.featured);
 export const repoUrl = (p: Project) => `https://github.com/IsraelOse/${p.repo}`;
+
+export const categoryNotes: Record<Category, string> = {
+  'BI & dashboards': 'Tableau and Power BI reports built around a decision.',
+  Forecasting: 'Time series forecasts and what to do with them.',
+  'Machine learning': 'Models that predict an outcome, tested on data they have not seen.',
+  Statistics: 'Hypothesis tests, segmentation and regression.',
+  'Data engineering': 'Pipelines and data models with checks built in.',
+  Optimization: 'Finding the best plan under limits and uncertainty.',
+};
+
+/** Main category first, then how the work was done. */
+export const projectLabels = (p: Project): string[] => [p.categories[0], ...(p.work ? [p.work] : [])];

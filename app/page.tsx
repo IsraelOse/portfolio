@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
+import { Icon } from '@/components/Icon';
+import { LeadProject } from '@/components/LeadProject';
+import { Stats } from '@/components/Stats';
 import { Counter } from '@/components/Counter';
 import { DashboardTabs, type Dashboard } from '@/components/DashboardTabs';
 import { ProjectCard } from '@/components/ProjectCard';
-import { featuredProjects, repoUrl, visibleProjects } from '@/content/projects';
-import { figures, services, tools } from '@/content/site';
+import { featuredProjects, visibleProjects } from '@/content/projects';
+import { figures, services, toolLogos } from '@/content/site';
 
 const dashboards: Dashboard[] = visibleProjects
   .filter((p) => p.categories.includes('BI & dashboards'))
@@ -15,18 +18,21 @@ export default function Home() {
   const [lead, ...rest] = featuredProjects;
   return (
     <>
-      <section className="card hero">
+      <section className="hero home-hero">
         <div>
-          <h1>Turning data into <span className="hl">decisions that hold up.</span></h1>
-          <p className="lede">I came to analytics from banking and finance, and I am now completing a Master of Data Analytics. I build forecasts, data pipelines and dashboards, and I say plainly how far the results can be trusted.</p>
+          <h1>Turning data into <span className="hl">decisions that hold&nbsp;up.</span></h1>
+          <p className="lede">I&rsquo;m Israel, and most people call me IO. I came to analytics from banking and finance, and I am now completing a Master of Data Analytics at the University of Niagara Falls Canada.</p>
+          <p className="lede">I build forecasts, data pipelines and dashboards, and I say plainly how far the results can be trusted.</p>
           <div className="actions">
-            <Link className="btn btn-primary" href="/projects/">View my work</Link>
-            <Link className="btn" href="/contact/">Let&rsquo;s connect</Link>
+            <Link className="btn btn-primary" href="/projects/">View my work <Icon name="right" size={16} /></Link>
+            <Link className="btn" href="/resume/">View my resume</Link>
           </div>
+          <p className="hero-link"><Link href="/contact/">Or let&rsquo;s connect <Icon name="out" size={15} /></Link></p>
         </div>
-        <figure className="editor" aria-label="Code card summarizing what I build">
-          <figcaption><i /><i /><i /><span>io.py</span></figcaption>
-          <pre><code>
+        <div className="editor-wrap">
+          <figure className="editor" aria-label="Code card summarizing what I build">
+            <figcaption><i /><i /><i /><span>io.py</span></figcaption>
+            <pre><code>
 <span className="c"># what I build</span>{'\n'}
 io = {'{'}{'\n'}
 {'  '}<span className="k">&quot;degree&quot;</span>: <span className="s">&quot;BSc Banking &amp; Finance&quot;</span>,{'\n'}
@@ -36,57 +42,40 @@ io = {'{'}{'\n'}
 {'  '}<span className="k">&quot;focus&quot;</span>: [<span className="s">&quot;forecasting&quot;</span>,{'\n'}
 {'            '}<span className="s">&quot;pipelines&quot;</span>,{'\n'}
 {'            '}<span className="s">&quot;dashboards&quot;</span>],{'\n'}
-{'}'}
-          </code></pre>
-        </figure>
+{'}'}<i className="cursor" />
+            </code></pre>
+          </figure>
+          <a className="editor-chip" href="#dashboards"><span>Dashboards you can look through</span><i><Icon name="out" size={15} /></i></a>
+        </div>
       </section>
 
-      <section className="block">
-        <h2>What I do</h2>
-        <Reveal className="grid grid-4">
-          {services.map((s) => <div className="card service" key={s.title}><h3>{s.title}</h3><p>{s.text}</p></div>)}
-        </Reveal>
-      </section>
+      <Reveal className="services">
+        {services.map((s) => <div className="card service" key={s.title}><span className="tile tile-accent"><Icon name={s.icon} /></span><h2>{s.title}</h2><p>{s.text}</p></div>)}
+      </Reveal>
 
       <section className="block">
-        <h2>Featured project</h2>
-        <Reveal>
-          <article className="card lead">
-            <div className="lead-shot"><img src={lead.visuals![0].src} alt={lead.visuals![0].alt} width={1800} height={1108} loading="lazy" /></div>
-            <div className="lead-body">
-              <h3>{lead.title}</h3>
-              <ul className="badges">{lead.badges.map((b) => <li key={b}>{b}</li>)}</ul>
-              <p>{lead.summary}</p>
-              <dl className="facts">
-                {lead.myPart && <div><dt>My part</dt><dd>{lead.myPart}</dd></div>}
-                <div><dt>Tools</dt><dd>{lead.tools.join(', ')}</dd></div>
-              </dl>
-              <div className="actions">
-                <Link className="btn btn-primary" href={`/projects/${lead.slug}/`}>Read the case study</Link>
-                <a className="btn" href={`${repoUrl(lead)}/blob/main/Global_Mobile_Market_Analytics_Report.pdf`} target="_blank" rel="noopener noreferrer">Report (PDF)<span className="sr-only"> (opens in a new tab)</span></a>
-              </div>
-            </div>
-          </article>
-        </Reveal>
-        <Reveal className="grid grid-2">{rest.map((p) => <ProjectCard key={p.slug} project={p} />)}</Reveal>
-        <p className="see-all"><Link href="/projects/">See all {visibleProjects.length} projects</Link></p>
-      </section>
-
-      <section className="block">
-        <h2>Dashboards</h2>
-        <DashboardTabs items={dashboards} />
-        <Reveal as="ul" className="grid grid-4 figures">
-          {figures.map((f) => (
-            <li className="card" key={f.label}><strong><Counter value={f.value} suffix={f.suffix} /></strong><span>{f.label}</span><small>{f.source}</small></li>
+        <h2>Tools I use</h2>
+        <Reveal as="ul" className="logos">
+          {toolLogos.map((t) => (
+            <li className="card" key={t.name}>
+              {t.logo ? <img src={`/icons/${t.logo}.svg`} alt="" width={30} height={30} /> : <span style={{ color: t.color }}><Icon name={t.glyph!} size={30} /></span>}
+              {t.name}
+            </li>
           ))}
         </Reveal>
       </section>
 
       <section className="block">
-        <h2>Tools I use</h2>
-        <div className="card toolbox">
-          {tools.map((t) => <div key={t.group}><h3>{t.group}</h3><ul className="badges">{t.items.map((i) => <li key={i}>{i}</li>)}</ul></div>)}
-        </div>
+        <h2>Featured projects</h2>
+        <LeadProject project={lead} />
+        <Reveal className="grid grid-2">{rest.map((p) => <ProjectCard key={p.slug} project={p} />)}</Reveal>
+        <p className="see-all"><Link href="/projects/">See all {visibleProjects.length} projects <Icon name="right" size={16} /></Link></p>
+      </section>
+
+      <section className="block" id="dashboards">
+        <h2>Dashboards</h2>
+        <DashboardTabs items={dashboards} />
+        <Stats items={figures.map((f) => ({ value: <Counter value={f.value} suffix={f.suffix} />, label: f.label, note: f.source }))} />
       </section>
     </>
   );

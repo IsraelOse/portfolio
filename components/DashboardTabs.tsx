@@ -19,7 +19,7 @@ export function DashboardTabs({ items }: { items: Dashboard[] }) {
   const d = items[active];
   return (
     <div className="card dashboards">
-      <div role="tablist" aria-label="Dashboards" className="chips" onKeyDown={onKeyDown}>
+      <div role="tablist" aria-label="Dashboards" className="tabs" onKeyDown={onKeyDown}>
         {items.map((item, i) => (
           <button key={item.src} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`${id}-t${i}`}
             aria-selected={i === active} aria-controls={`${id}-p`} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}>

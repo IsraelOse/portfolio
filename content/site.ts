@@ -19,18 +19,28 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/about/', label: 'About' },
-  { href: '/resume/', label: 'Resume' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/contact/', label: 'Contact' },
+  { href: '/', label: 'Home', icon: 'home' as const },
+  { href: '/about/', label: 'About', icon: 'user' as const },
+  { href: '/resume/', label: 'Resume', icon: 'file' as const },
+  { href: '/projects/', label: 'Projects', icon: 'folder' as const },
+  { href: '/contact/', label: 'Contact', icon: 'mail' as const },
 ];
 
 export const services = [
-  { title: 'Data analysis', text: 'Cleaning messy data, testing hypotheses and explaining what the results do and do not show.' },
-  { title: 'Forecasting and modelling', text: 'Time series forecasts, classification and regression models, and optimization, checked against simple baselines.' },
-  { title: 'Data engineering', text: 'Repeatable pipelines and star-schema models with validation built in, so reports rest on data you can trace.' },
-  { title: 'BI and visualization', text: 'Tableau and Power BI dashboards designed around the decision someone has to make.' },
+  { title: 'Data analysis', icon: 'search' as const, text: 'Cleaning messy data, testing hypotheses and explaining what the results do and do not show.' },
+  { title: 'Forecasting and modelling', icon: 'trend' as const, text: 'Time series forecasts, classification and regression models, and optimization, checked against simple baselines.' },
+  { title: 'Data engineering', icon: 'database' as const, text: 'Repeatable pipelines and star-schema models with validation built in, so reports rest on data you can trace.' },
+  { title: 'BI and visualization', icon: 'chart' as const, text: 'Tableau and Power BI dashboards designed around the decision someone has to make.' },
+];
+
+/** Logos on the home page. Files are in public/icons; a glyph name is used where no open-licence logo exists. */
+export const toolLogos: { name: string; logo?: string; glyph?: 'dashboard' | 'chart' | 'table'; color?: string }[] = [
+  { name: 'Python', logo: 'python' }, { name: 'R', logo: 'r' }, { name: 'MySQL', logo: 'mysql' },
+  { name: 'Tableau', glyph: 'dashboard', color: '#2f5d8a' }, { name: 'Power BI', glyph: 'chart', color: '#b98a00' }, { name: 'Excel', glyph: 'table', color: '#1f7a45' },
+  { name: 'pandas', logo: 'pandas' }, { name: 'NumPy', logo: 'numpy' }, { name: 'SciPy', logo: 'scipy' },
+  { name: 'scikit-learn', logo: 'scikitlearn' }, { name: 'tidyverse', logo: 'tidyverse' }, { name: 'Gurobi', logo: 'gurobi' },
+  { name: 'Streamlit', logo: 'streamlit' }, { name: 'Supabase', logo: 'supabase' }, { name: 'Jupyter', logo: 'jupyter' },
+  { name: 'pytest', logo: 'pytest' }, { name: 'Git', logo: 'git' }, { name: 'GitHub Actions', logo: 'githubactions' },
 ];
 
 export const tools: { group: string; items: string[] }[] = [
