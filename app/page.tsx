@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
 import { Icon } from '@/components/Icon';
@@ -5,9 +6,13 @@ import { LeadProject } from '@/components/LeadProject';
 import { Stats } from '@/components/Stats';
 import { Counter } from '@/components/Counter';
 import { DashboardTabs, type Dashboard } from '@/components/DashboardTabs';
+import { JsonLd } from '@/components/JsonLd';
 import { ProjectCard } from '@/components/ProjectCard';
 import { featuredProjects, visibleProjects } from '@/content/projects';
+import { person, website } from '@/content/schema';
 import { figures, services, toolLogos } from '@/content/site';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const dashboards: Dashboard[] = visibleProjects
   .filter((p) => p.categories.includes('BI & dashboards'))
@@ -18,6 +23,7 @@ export default function Home() {
   const [lead, ...rest] = featuredProjects;
   return (
     <>
+      <JsonLd data={{ '@graph': [website, person] }} />
       <section className="hero home-hero">
         <div>
           <h1>Turning data into <span className="hl">decisions that hold&nbsp;up.</span></h1>

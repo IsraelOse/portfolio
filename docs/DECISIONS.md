@@ -30,3 +30,12 @@ GitHub Pages only serves files, so the form opens the visitor's email app with t
 
 ## 10. Tool logos
 Logos in `public/icons` come from Devicon (MIT) and Simple Icons (CC0). Neither has Tableau, Power BI or Excel, so those use plain line icons.
+
+## 11. Security policy in each page
+GitHub Pages cannot send security headers. Each page carries a Content Security Policy meta tag instead, with a hash for every inline script, so injected scripts are blocked. Putting Cloudflare's proxy in front would allow real headers, but it can stop GitHub from renewing the HTTPS certificate, so DNS stays "DNS only".
+
+## 12. Pinned workflow actions
+Workflow actions are pinned to exact commits, so a changed release tag cannot alter how the site is published. Dependabot proposes updates monthly.
+
+## 13. Weekly check of the live site
+`live-check.yml` tests the published site for HTTPS, the certificate's expiry date, search settings and known package vulnerabilities. GitHub reports a failure by email.

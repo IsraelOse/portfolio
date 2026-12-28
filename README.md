@@ -18,6 +18,7 @@ npm test         # checks every built page in Chrome
 | `app/` | Pages |
 | `components/` | Shared interface pieces |
 | `app/globals.css` | Design tokens and styles |
+| `scripts/add-csp.mjs` | Adds the browser security policy to every page after a build |
 | `docs/DECISIONS.md` | Why things were built this way |
 
 A `null` value in `content/site.ts` hides that item, so nothing half-finished appears on the site. Set `hidden: true` on a project to leave it out completely.

@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation';
 import { Diagram } from '@/components/Diagram';
 import { ExternalLink } from '@/components/ExternalLink';
 import { Icon } from '@/components/Icon';
+import { JsonLd } from '@/components/JsonLd';
 import { PageContents } from '@/components/PageContents';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Stats } from '@/components/Stats';
 import { featuredProjects, repoUrl } from '@/content/projects';
+import { breadcrumbs } from '@/content/schema';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -38,6 +40,7 @@ export default async function CaseStudy({ params }: Props) {
   ].filter((x) => !!x);
   return (
     <article className="page case">
+      <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: p.title, path: `/projects/${slug}/` }])} />
       <p className="back beside-nav"><Link href="/projects/"><Icon name="left" size={15} /> Back to projects</Link></p>
       <div className="case-grid">
         <div className="case-body">

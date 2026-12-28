@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
+import { JsonLd } from '@/components/JsonLd';
+import { person } from '@/content/schema';
+import { site } from '@/content/site';
 
 export const metadata: Metadata = { title: 'About', description: 'How Israel Obokohwo moved from banking and finance into data analytics, and how he works.', alternates: { canonical: '/about/' } };
 
@@ -9,6 +12,7 @@ const Tool = ({ name, logo }: { name: string; logo: string }) => <strong classNa
 export default function About() {
   return (
     <article className="page prose">
+      <JsonLd data={{ '@type': 'ProfilePage', url: `${site.url}/about/`, mainEntity: person }} />
       <h1 className="bar beside-nav">About Me</h1>
       <p>I am Israel Obokohwo, and most people call me IO. I turn messy data into forecasts, models and dashboards that help someone decide what to do next. I mostly work in <Tool name="Python" logo="python" />, <Tool name="R" logo="r" /> and <Tool name="SQL" logo="mysql" />, with Tableau and Power BI for reporting.</p>
       <p>I started in banking and finance, with a BSc and a Diploma in Financial Analysis. That training keeps me focused on the number that drives a decision, rather than the chart that looks good.</p>

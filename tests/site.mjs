@@ -25,8 +25,31 @@ await new Promise((ready) => server.listen(0, ready));
 const base = `http://localhost:${server.address().port}`;
 
 const cases = readdirSync(join(root, 'projects')).filter((d) => existsSync(join(root, 'projects', d, 'index.html')));
+const site = 'https://iooanalytics.com';
+const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
 const pages = ['/', '/about/', '/resume/', '/projects/', '/contact/', ...cases.map((d) => `/projects/${d}/`)];
 const links = new Set();
+const titles = new Set();
+
+/** Search engines need one canonical address and a unique title per page. The policy must stop injected scripts. */
+async function checkHead(page, path, report) {
+  const head = await page.evaluate(() => ({
+    title: document.title,
+    description: document.querySelector('meta[name=description]')?.content,
+    canonical: [...document.querySelectorAll('link[rel=canonical]')].map((l) => l.href),
+    robots: document.querySelector('meta[name=robots]')?.content ?? '',
+    data: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent),
+    policy: document.querySelector('meta[http-equiv=Content-Security-Policy]')?.content ?? '',
+  }));
+  if (titles.has(head.title)) report(`title "${head.title}" is used twice`);
+  titles.add(head.title);
+  if (!head.description) report('no description');
+  if (head.canonical.join() !== site + path) report(`canonical is ${head.canonical.join() || 'missing'}`);
+  if (/noindex/.test(head.robots)) report('page is hidden from search engines');
+  if (!sitemap.includes(`<loc>${site}${path}</loc>`)) report('page is missing from sitemap.xml');
+  head.data.forEach((d) => JSON.parse(d));
+  if (!/script-src 'self' 'sha256-/.test(head.policy)) report('no security policy');
+}
 mkdirSync('test-results', { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -39,6 +62,7 @@ for (const [size, width, height] of [['desktop', 1440, 900], ['laptop', 1120, 80
   page.on('response', (r) => r.status() >= 400 && report(`${r.status()} ${r.url()}`));
   for (current of pages) {
     await page.goto(base + current, { waitUntil: 'networkidle' });
+    if (size === 'desktop') await checkHead(page, current, report);
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 300) {
         scrollTo({ top: y, behavior: 'instant' });
@@ -74,6 +98,16 @@ if (!(await page.getAttribute('[role=tab]:nth-child(3)', 'aria-selected').then((
 await page.setViewportSize({ width: 375, height: 812 });
 await page.click('.profile-toggle');
 if (!(await page.isVisible('#profile-more'))) problems.push('the phone contact button does not open the details');
+
+// Last, because the blocked script logs an error on purpose.
+const ran = await page.evaluate(() => {
+  const s = document.createElement('script');
+  s.textContent = 'window.injected = true';
+  document.head.append(s);
+  return window.injected === true;
+});
+if (ran) problems.push('the security policy lets an injected script run');
+if (/^Disallow: \/\s*$/m.test(readFileSync(join(root, 'robots.txt'), 'utf8'))) problems.push('robots.txt blocks the whole site');
 
 await browser.close();
 server.close();
