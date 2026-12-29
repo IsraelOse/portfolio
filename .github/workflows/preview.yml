@@ -1,0 +1,19 @@
+name: Temporary preview
+on: { push: { branches: [performance-charts] } }
+permissions: { contents: write }
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck || npx next typegen && npm run build
+      - run: npm test
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir /tmp/s && cp test-results/*.png /tmp/s && cd /tmp/s && git init -q -b charts-screens
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add . && git commit -q -m screens && git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" charts-screens

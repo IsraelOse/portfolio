@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Allocation } from '@/components/Allocation';
 import { ForecastExplorer } from '@/components/ForecastExplorer';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/PageHero';
+import { Performance } from '@/components/Performance';
 import { Stats } from '@/components/Stats';
-import { accuracy, change, dayLabel, dollars, getForecasts, percent, signed } from '@/content/forecasts';
+import backtest from '@/content/backtest.json';
+import { accuracy, change, dailyReturns, dayLabel, dollars, getForecasts, percent, signed } from '@/content/forecasts';
 import { breadcrumbs } from '@/content/schema';
 
 export const metadata: Metadata = {
@@ -27,6 +30,15 @@ export default async function Forecasts() {
       <div className="page forecasts">
         <p className="notice"><strong>For illustration only.</strong> This is a portfolio project, not financial advice.</p>
         <section className="case-section">
+          <h2>Portfolio performance</h2>
+          <Performance returns={dailyReturns(tickers, backtest)} />
+          <p className="caption">Days before the live start are a backtest: the current model run on past prices, seeing only earlier days each time. It lost 12.5%, against 6.6% for holding equal amounts of every stock, so the weights did not add value over this period. Trading costs are not included. Live days are added once closing prices are known.</p>
+        </section>
+        <section className="case-section">
+          <h2>Current allocation</h2>
+          <Allocation holdings={latest} />
+        </section>
+        <section className="case-section">
           <h2>Forecast by stock</h2>
           <ForecastExplorer tickers={tickers} />
         </section>
@@ -47,7 +59,7 @@ export default async function Forecasts() {
             { value: '2.28%', label: 'average miss, assuming no change' },
             { value: '7.21%', label: 'average miss, earlier version' },
           ]} />
-          <p className="after-stats">These figures come from a backtest of 720 forecasts: 12 stocks over 60 trading days, from October to December 2026. The model saw only earlier prices each time. It came close to simply assuming each price stays where it was, but did not beat it, and it called the direction right 47.6% of the time. Next-day stock prices are very hard to forecast.</p>
+          <p className="after-stats">These figures come from a backtest of 720 forecasts: 12 stocks over 60 trading days, from October to December 2026. The model saw only earlier prices each time. It came close to simply assuming each price stays where it was, but did not beat it, and it called the direction right 48.3% of the time. Next-day stock prices are very hard to forecast.</p>
           {score.count > 0 && <p className="after-stats">Since the current model went live, {score.count} forecasts over {score.days} trading {score.days === 1 ? 'day' : 'days'} have missed by {percent(score.forecast, 2)} on average, against {percent(score.noChange, 2)} for assuming no change.</p>}
         </section>
         <section className="case-section">

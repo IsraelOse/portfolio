@@ -96,12 +96,12 @@ await page.keyboard.press('ArrowRight');
 if (!(await page.getAttribute('[role=tab]:nth-child(3)', 'aria-selected').then((v) => v === 'true'))) problems.push('dashboard tabs ignore the arrow keys');
 
 await page.goto(`${base}/forecasts/`, { waitUntil: 'networkidle' });
-const firstStock = await page.textContent('.forecasts .stats');
+const firstStock = await page.textContent('.forecasts [aria-live] .stats');
 await page.click('.forecasts .tabs button:nth-child(2)');
-if (firstStock === (await page.textContent('.forecasts .stats'))) problems.push('choosing a stock does not change the figures');
-await page.focus('.plot');
+if (firstStock === (await page.textContent('.forecasts [aria-live] .stats'))) problems.push('choosing a stock does not change the figures');
+await page.focus('#returns-chart .plot');
 if (!(await page.isVisible('.tooltip'))) problems.push('the forecast chart does not show values on keyboard focus');
-await page.locator('.forecast-chart').screenshot({ path: 'test-results/forecast-tooltip.png' });
+await page.locator('#returns-chart').screenshot({ path: 'test-results/forecast-tooltip.png' });
 
 await page.setViewportSize({ width: 375, height: 812 });
 await page.click('.profile-toggle');

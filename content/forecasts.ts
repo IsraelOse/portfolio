@@ -32,3 +32,18 @@ export const signed = (value: number) => `${value < 0 ? '−' : '+'}${percent(Ma
 export const dollars = (value: number) => `$${value.toFixed(2)}`;
 export const dayLabel = (day: string, year = false) =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', timeZone: 'UTC', ...(year && { year: 'numeric' }) });
+
+/** Return of the portfolio on one trading day. `equal` holds the same amount of every stock. */
+export type DayReturn = { day: string; model: number; equal: number; live: boolean };
+
+/** Backtest days, followed by each live day whose closing prices are all known. */
+export function dailyReturns(tickers: Ticker[], backtest: (string | number)[][]): DayReturn[] {
+  const live = [...new Set(tickers.flatMap((t) => t.forecasts.map((f) => f.target)))].sort().flatMap((day) => {
+    const held = tickers.flatMap((t) => t.forecasts.filter((f) => f.target === day && f.actual !== null));
+    if (held.length < tickers.length) return [];
+    const gain = (f: Forecast) => f.actual! / f.lastClose - 1;
+    return [{ day, live: true, model: held.reduce((sum, f) => sum + f.weight * gain(f), 0), equal: held.reduce((sum, f) => sum + gain(f), 0) / held.length }];
+  });
+  const past = backtest.map(([day, model, equal]) => ({ day: String(day), model: Number(model), equal: Number(equal), live: false }));
+  return [...past.filter((d) => !live.length || d.day < live[0].day), ...live];
+}
