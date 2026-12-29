@@ -10,11 +10,11 @@ export function Nav() {
   return (
     <nav className="nav" aria-label="Main">
       <ul>
-        {nav.map(({ href, label, icon }) => {
+        {nav.map(({ href, label, short, icon, live }) => {
           const active = href === '/' ? path === '/' : path.startsWith(href.slice(0, -1));
           return (
             <li key={href}>
-              <Link href={href} aria-current={active ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></Link>
+              <Link href={href} className={live ? 'nav-live' : undefined} aria-current={active ? 'page' : undefined}><Icon name={icon} />{short ? <><span className="nav-long">{label}</span><span className="nav-short">{short}</span></> : <span>{label}</span>}</Link>
             </li>
           );
         })}

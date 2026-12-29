@@ -7,7 +7,7 @@ The build plan's main recommendation. It produces plain files, so hosting needs 
 The site has one theme and a small set of components, so a CSS framework would add a dependency without saving work.
 
 ## 3. Darker accent for text
-The brand orange-gold `#d2963a` has too little contrast for text on white. It is used for buttons and decoration, and small text uses `--accent-ink` (`#85560f`), which meets WCAG AA.
+The site uses the blues of victorxai.com's light theme, at IO's request on 2026-12-29 (it was orange-gold before). `--accent` (`#0d59f2`) is for buttons and decoration, and small text uses `--accent-ink` (`#104dc6`).
 
 ## 4. Self-hosted font
 Poppins is bundled with the site, so visitors' browsers make no requests to Google Fonts.
@@ -22,7 +22,7 @@ Missing contact links, the resume PDF and unapproved projects are left out rathe
 A Windows build of Next.js 16.5.3 saved the page-preload files under the wrong names, which caused 404 errors in the browser. Builds for the live site run on Linux.
 
 ## 8. Profile sidebar and page panel
-From 1,100 pixels wide, the profile card is a sidebar that stays in view and each page sits in one white panel with the menu in its corner. Below that the profile folds into a bar, and on phones the menu moves to the bottom of the screen. The accent stays orange-gold.
+From 1,100 pixels wide, the profile card is a sidebar that stays in view and each page sits in one white panel with the menu in its corner. Below that the profile folds into a bar, and on phones the menu moves to the bottom of the screen.
 
 ## 9. Contact form without a server
 GitHub Pages only serves files, so the form opens the visitor's email app with the message filled in. No message data passes through a third party.
@@ -41,3 +41,6 @@ Workflow actions are pinned to exact commits, so a changed release tag cannot al
 
 ## 14. Live forecasts without a server
 The Prophet pipeline runs once a day in its own repository and publishes `forecasts.json` on a `forecast-data` branch. This site reads that file while it is built, and a schedule rebuilds it. Visitors' browsers contact no other service. If the file is missing or malformed, the build fails and the last good version stays online.
+
+## 15. Blinking menu link
+IO asked for "Live Analytics Project" to blink red in the menu. It swaps red and white every 0.8 seconds, so the words stay readable, and it pauses on hover and focus. It does not blink for visitors who have asked their device for reduced motion.

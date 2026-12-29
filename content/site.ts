@@ -18,12 +18,14 @@ export const site = {
     'Portfolio of Israel Obokohwo: forecasting, machine learning, data engineering and BI projects, built on a banking and finance background.',
 };
 
-export const nav = [
-  { href: '/', label: 'Home', icon: 'home' as const },
-  { href: '/about/', label: 'About', icon: 'user' as const },
-  { href: '/resume/', label: 'Resume', icon: 'file' as const },
-  { href: '/projects/', label: 'Projects', icon: 'folder' as const },
-  { href: '/contact/', label: 'Contact', icon: 'mail' as const },
+/** `live` makes the link blink red. `short` is its label on phones. */
+export const nav: { href: string; label: string; short?: string; icon: 'home' | 'user' | 'file' | 'folder' | 'trend' | 'mail'; live?: boolean }[] = [
+  { href: '/', label: 'Home', icon: 'home' },
+  { href: '/about/', label: 'About', icon: 'user' },
+  { href: '/resume/', label: 'Resume', icon: 'file' },
+  { href: '/projects/', label: 'Projects', icon: 'folder' },
+  { href: '/forecasts/', label: 'Live Analytics Project', short: 'Live', icon: 'trend', live: true },
+  { href: '/contact/', label: 'Contact', icon: 'mail' },
 ];
 
 export const services = [

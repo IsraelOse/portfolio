@@ -9,7 +9,7 @@ import { accuracy, change, dayLabel, dollars, getForecasts, percent, signed } fr
 import { breadcrumbs } from '@/content/schema';
 
 export const metadata: Metadata = {
-  title: 'Live stock forecasts',
+  title: 'Live Analytics Project: stock forecasts',
   description: 'Next-day price forecasts from a Prophet model, the portfolio weights calculated with them, and how the forecasts compare with actual prices.',
   alternates: { canonical: '/forecasts/' },
 };
@@ -21,7 +21,7 @@ export default async function Forecasts() {
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: 'Live stock forecasts', path: '/forecasts/' }])} />
-      <PageHero eyebrow="Live project" title="Stock price forecasts" text={`A Python pipeline runs every day. It forecasts the next closing price of ${tickers.length} stocks with Prophet, then calculates portfolio weights.`}>
+      <PageHero eyebrow="Live analytics project" title="Stock price forecasts" text={`A Python pipeline runs every day. It forecasts the next closing price of ${tickers.length} stocks with Prophet, then calculates portfolio weights.`}>
         <ul className="counts"><li>Forecasts saved <strong>{dayLabel(updated.slice(0, 10), true)}</strong></li></ul>
       </PageHero>
       <div className="page forecasts">

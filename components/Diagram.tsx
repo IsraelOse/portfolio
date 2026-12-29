@@ -22,7 +22,7 @@ function Star({ className, w, h, rx, ry, box, fact }: { className: string; w: nu
         const x = Math.round(cx + rx * Math.cos(a)), y = Math.round(cy + ry * Math.sin(a));
         return (
           <g key={d}>
-            <line x1={cx} y1={cy} x2={x} y2={y} stroke="#c9b48f" strokeWidth="2" />
+            <line x1={cx} y1={cy} x2={x} y2={y} stroke="#a9bce6" strokeWidth="2" />
             <rect x={x - box / 2} y={y - 21} width={box} height="42" rx="10" fill="#fff" stroke="#dbdbdb" />
             <text x={x} y={y + 6} textAnchor="middle" fontSize="17" fill="#121212">{d}</text>
           </g>
@@ -30,7 +30,7 @@ function Star({ className, w, h, rx, ry, box, fact }: { className: string; w: nu
       })}
       <rect x={cx - fact / 2} y={cy - 36} width={fact} height="72" rx="12" fill="#121212" />
       <text x={cx} y={cy - 3} textAnchor="middle" fontSize="17" fontWeight="600" fill="#fff">Encounters</text>
-      <text x={cx} y={cy + 20} textAnchor="middle" fontSize="15" fill="#e0a94e">1,500 rows</text>
+      <text x={cx} y={cy + 20} textAnchor="middle" fontSize="15" fill="#70c1ff">1,500 rows</text>
     </svg>
   );
 }
@@ -40,7 +40,7 @@ function FlowThumb({ steps }: { steps: string[] }) {
   const spots = [[90, 60], [260, 60], [430, 60], [430, 150], [225, 150]];
   return (
     <svg viewBox="0 0 520 210">
-      <path d="M90 60H430V150H225" fill="none" stroke="#b87f2d" strokeWidth="2" />
+      <path d="M90 60H430V150H225" fill="none" stroke="#0d59f2" strokeWidth="2" />
       {steps.map((s, i) => {
         const [x, y] = spots[i];
         const width = i === 4 ? 190 : 146;
