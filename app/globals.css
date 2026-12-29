@@ -443,5 +443,6 @@ main:focus { outline: none; }
 .table-wrap th:first-child { text-align: left; }
 @media (max-width: 700px) {
   .plot text { font-size: 19px; }
-  .table-wrap th, .table-wrap td { padding: 9px 6px; }
+  .table-wrap table { font-size: 0.8125rem; }
+  .table-wrap th, .table-wrap td { padding: 9px 3px; }
 }

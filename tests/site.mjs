@@ -101,7 +101,7 @@ await page.click('.forecasts .tabs button:nth-child(2)');
 if (firstStock === (await page.textContent('.forecasts .stats'))) problems.push('choosing a stock does not change the figures');
 await page.focus('.plot');
 if (!(await page.isVisible('.tooltip'))) problems.push('the forecast chart does not show values on keyboard focus');
-await page.screenshot({ path: 'test-results/forecast-tooltip.png' });
+await page.locator('.forecast-chart').screenshot({ path: 'test-results/forecast-tooltip.png' });
 
 await page.setViewportSize({ width: 375, height: 812 });
 await page.click('.profile-toggle');

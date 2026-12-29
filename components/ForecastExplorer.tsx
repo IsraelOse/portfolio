@@ -37,7 +37,7 @@ function Chart({ data }: { data: Ticker }) {
   const x = (i: number) => left + (i * (W - left - right)) / Math.max(1, days.length - 1);
   const y = (v: number) => top + ((high + pad - v) * (H - top - bottom)) / (high - low + 2 * pad);
   const line = (series: Map<string, number>) =>
-    days.map((d, i) => [i, series.get(d)] as const).filter((p) => p[1] !== undefined).map(([i, v], n) => `${n ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v!).toFixed(1)}`).join('');
+    days.map((d, i) => [i, series.get(d)] as const).filter((p) => p[1] !== undefined).map(([i, v], n, points) => `${n && points[n - 1][0] === i - 1 ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v!).toFixed(1)}`).join('');
   const ticks = [0, 1, 2, 3].map((n) => low + ((high - low) * n) / 3);
   const every = Math.ceil(days.length / 6);
 

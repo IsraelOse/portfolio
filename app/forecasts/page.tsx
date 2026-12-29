@@ -18,7 +18,6 @@ export default async function Forecasts() {
   const { updated, tickers } = await getForecasts();
   const latest = tickers.map((t) => ({ ticker: t.ticker, ...t.forecasts.at(-1)! })).sort((a, b) => b.weight - a.weight);
   const score = accuracy(tickers);
-  const better = score.forecast < score.noChange;
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: 'Live stock forecasts', path: '/forecasts/' }])} />
@@ -41,23 +40,23 @@ export default async function Forecasts() {
           </div>
           <p className="caption">Every stock gets at least 5% of the portfolio.</p>
         </section>
-        {score.count > 0 && (
-          <section className="case-section">
-            <h2>How close are the forecasts?</h2>
-            <Stats items={[
-              { value: percent(score.forecast), label: 'average miss, Prophet forecast' },
-              { value: percent(score.noChange), label: 'average miss, assuming no change' },
-            ]} />
-            <p className="after-stats">Across {score.count} forecasts over {score.days} trading {score.days === 1 ? 'day' : 'days'}, the model was {better ? 'closer than' : 'not as close as'} simply assuming each price stays where it was. That simple guess is hard to beat for next-day stock prices.</p>
-          </section>
-        )}
+        <section className="case-section">
+          <h2>How close are the forecasts?</h2>
+          <Stats items={[
+            { value: '2.36%', label: 'average miss, current model' },
+            { value: '2.28%', label: 'average miss, assuming no change' },
+            { value: '7.21%', label: 'average miss, earlier version' },
+          ]} />
+          <p className="after-stats">These figures come from a backtest of 720 forecasts: 12 stocks over 60 trading days, from October to December 2026. The model saw only earlier prices each time. It came close to simply assuming each price stays where it was, but did not beat it, and it called the direction right 47.6% of the time. Next-day stock prices are very hard to forecast.</p>
+          {score.count > 0 && <p className="after-stats">Since the current model went live, {score.count} forecasts over {score.days} trading {score.days === 1 ? 'day' : 'days'} have missed by {percent(score.forecast, 2)} on average, against {percent(score.noChange, 2)} for assuming no change.</p>}
+        </section>
         <section className="case-section">
           <h2>What to keep in mind</h2>
           <ul className="checks">
             {[
-              'Prophet fits a smooth trend, so a forecast can sit well away from the last price after a sudden move.',
-              'The weights come mostly from the past year of returns. The forecast is one of 252 daily returns in the average.',
-              'After a weekend or holiday, the model forecasts the day after the last close. It is compared here with the next trading day.',
+              'Prophet fits a smooth curve. Only its movement to the next trading day is used, applied to the latest price.',
+              'The forecasts drive the weights, so the weights change a lot. In the backtest, about 23% of the portfolio changed hands each day, before any trading costs.',
+              'The model was revised on December 29, 2026. Only forecasts made since then are shown.',
             ].map((text) => <li key={text}><Icon name="check" size={16} /><span>{text}</span></li>)}
           </ul>
           <p className="see-all"><Link href="/projects/portfolio-forecasting-app/">How the project works <Icon name="right" size={16} /></Link></p>
