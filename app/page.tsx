@@ -16,8 +16,8 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const dashboards: Dashboard[] = visibleProjects
   .filter((p) => p.categories.includes('BI & dashboards'))
-  .flatMap((p) => (p.visuals ?? []).map((v) => ({ src: v.src, alt: v.alt, tab: v.caption, project: p.title, href: `/projects/${p.slug}/` })))
-  .filter((d) => ['Market overview', 'Revenue forecast', 'Who should the bank call?', 'Who subscribes to term deposits?'].includes(d.tab));
+  .flatMap((p) => (p.visuals ?? []).map((v) => ({ src: v.src, alt: v.alt, tab: v.caption, project: p.title, tool: p.tools.includes('Power BI') ? 'Power BI' : 'Tableau', href: `/projects/${p.slug}/` })))
+  .filter((d) => ['Market overview', 'Revenue forecast', 'Who should the bank call?', 'Who subscribes to term deposits?', 'Forecast and what-if scenarios'].includes(d.tab));
 
 export default function Home() {
   const [lead, ...rest] = featuredProjects;
@@ -74,7 +74,7 @@ io = {'{'}{'\n'}
       <section className="block">
         <h2>Featured projects</h2>
         <LeadProject project={lead} />
-        <Reveal className="grid grid-2">{rest.map((p) => <ProjectCard key={p.slug} project={p} />)}</Reveal>
+        <Reveal className="grid grid-2">{rest.slice(0, 6).map((p) => <ProjectCard key={p.slug} project={p} />)}</Reveal>
         <p className="see-all"><Link href="/projects/">See all {visibleProjects.length} projects <Icon name="right" size={16} /></Link></p>
       </section>
 
