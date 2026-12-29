@@ -28,7 +28,7 @@ export function accuracy(tickers: Ticker[]) {
 }
 
 export const percent = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`;
-export const signed = (value: number) => `${value < 0 ? '−' : '+'}${percent(Math.abs(value))}`;
+export const signed = (value: number) => `${value < 0 ? '−' : '+'}${percent(Math.abs(value), 2)}`;
 export const dollars = (value: number) => `$${value.toFixed(2)}`;
 export const dayLabel = (day: string, year = false) =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', timeZone: 'UTC', ...(year && { year: 'numeric' }) });
