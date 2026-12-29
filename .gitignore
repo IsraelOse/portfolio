@@ -6,3 +6,8 @@ next-env.d.ts
 .DS_Store
 .env*
 test-results/
+# Only these two files of a LinkedIn export may be public.
+content/linkedin/*
+!content/linkedin/README.md
+!content/linkedin/Positions.csv
+!content/linkedin/Education.csv

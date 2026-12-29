@@ -44,3 +44,6 @@ The Prophet pipeline runs once a day in its own repository and publishes `foreca
 
 ## 15. Blinking menu link
 IO asked for "Live Analytics Project" to blink red in the menu. It swaps red and white every 0.8 seconds, so the words stay readable, and it pauses on hover and focus. It does not blink for visitors who have asked their device for reduced motion.
+
+## 16. Resume from LinkedIn's export
+LinkedIn does not let ordinary websites read a member's jobs or education, and copying the profile page automatically breaks its rules. The Resume page reads `Positions.csv` and `Education.csv` from LinkedIn's own data export instead. Without `Positions.csv` there is no Experience section, and without `Education.csv` the list in `content/site.ts` is used.

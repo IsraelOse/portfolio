@@ -4,12 +4,26 @@ import { ExternalLink } from '@/components/ExternalLink';
 import { Icon, type IconName } from '@/components/Icon';
 import { PageHero } from '@/components/PageHero';
 import { Stats } from '@/components/Stats';
+import { jobs, schools, type Entry } from '@/content/linkedin';
 import { featuredProjects } from '@/content/projects';
 import { education, figures, site, tools } from '@/content/site';
 
 export const metadata: Metadata = { title: 'Resume', description: 'Education, skills and selected projects of Israel Obokohwo.', alternates: { canonical: '/resume/' } };
 
 const Heading = ({ icon, children }: { icon: IconName; children: string }) => <h2 className="icon-heading"><span className="tile tile-accent"><Icon name={icon} size={20} /></span>{children}</h2>;
+
+const Timeline = ({ items, status }: { items: Entry[]; status: string }) => (
+  <ol className="timeline">
+    {items.map((e) => (
+      <li className="card" key={`${e.title} ${e.place} ${e.dates}`}>
+        <div className="entry-head"><h3>{e.title}</h3>{e.current && <span className="status">{status}</span>}</div>
+        {e.place && <p>{e.place}</p>}
+        {e.dates && <p className="muted">{e.dates}</p>}
+        {e.points.length > 0 && <ul className="checks">{e.points.map((t) => <li key={t}><Icon name="check" size={15} /><span>{t}</span></li>)}</ul>}
+      </li>
+    ))}
+  </ol>
+);
 
 export default function Resume() {
   return (
@@ -28,15 +42,9 @@ export default function Resume() {
       </PageHero>
       <div className="page resume">
         <Stats items={figures.map((f) => ({ value: f.value.toLocaleString('en-CA') + f.suffix, label: f.label, note: f.source }))} />
+        {jobs.length > 0 && <><Heading icon="file">Experience</Heading><Timeline items={jobs} status="Current" /></>}
         <Heading icon="education">Education</Heading>
-        <ol className="timeline">
-          {education.map((e) => (
-            <li className="card" key={e.title}>
-              <div className="entry-head"><h3>{e.title}</h3>{e.note && <span className="status">{e.note}</span>}</div>
-              {e.place && <p>{e.place}</p>}
-            </li>
-          ))}
-        </ol>
+        <Timeline items={schools ?? education.map((e) => ({ title: e.title, place: e.place, dates: null, current: Boolean(e.note), points: [] }))} status="In progress" />
         <Heading icon="folder">Selected projects</Heading>
         <ol className="timeline">
           {featuredProjects.map((p) => (
