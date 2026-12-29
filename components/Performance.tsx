@@ -15,12 +15,14 @@ export function Performance({ returns }: { returns: DayReturn[] }) {
   const end = days.at(-1)!;
   const best = returns.reduce((a, b) => (b.model > a.model ? b : a)), worst = returns.reduce((a, b) => (b.model < a.model ? b : a));
   const firstLive = returns.findIndex((d) => d.live);
-  const axis = (v: number) => `${v < -0.0005 ? '−' : ''}${percent(Math.abs(v))}`;
+  const axis = (v: number) => `${v < -0.0005 ? '−' : ''}${percent(Math.abs(v), 0)}`;
   const source = (day: string) => (byDay.get(day)!.live ? 'live' : 'backtest');
   const bar = Math.min(18, (W - 80) / days.length - 2);
   const start = (x: (i: number) => number) => firstLive > 0 && <><line x1={(x(firstLive - 1) + x(firstLive)) / 2} x2={(x(firstLive - 1) + x(firstLive)) / 2} y1={16} y2={250} className="live-start" /><text x={(x(firstLive - 1) + x(firstLive)) / 2 - 6} y={26} textAnchor="end">Live from {dayLabel(days[firstLive])}</text></>;
+  const past = returns.filter((d) => !d.live), liveCount = returns.length - past.length;
   return (
     <>
+      <p><strong>Backtest</strong> from {dayLabel(past[0].day)} to {dayLabel(past.at(-1)!.day, true)}{liveCount > 0 && `, then ${liveCount} live ${liveCount === 1 ? 'day' : 'days'}`}.</p>
       <Stats items={[
         { value: signed(model.get(end)!), label: `total return, model portfolio, ${returns.length} days` },
         { value: signed(equal.get(end)!), label: 'total return, equal weights' },

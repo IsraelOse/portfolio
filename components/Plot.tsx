@@ -7,6 +7,14 @@ const left = 52, right = 16, top = 16, bottom = 30;
 
 export type Reading = { key: string; label: string; value: string };
 
+/** Three to six round numbers between the lowest and highest value. */
+function roundTicks(low: number, high: number) {
+  const rough = (high - low) / 4 || 1, power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 5, 10].map((n) => n * power).find((s) => s >= rough)!;
+  const first = Math.ceil(low / step);
+  return Array.from({ length: Math.floor(high / step) - first + 1 }, (_, i) => (first + i) * step);
+}
+
 /** Frame shared by the day-by-day charts: grid, axis labels, and a readout that follows the pointer or the arrow keys. */
 export function Plot({ days, values, format, label, read, inset = 0, children }: {
   days: string[]; values: number[]; format: (v: number) => string; label: string; read: (day: string) => Reading[]; inset?: number;
@@ -17,7 +25,7 @@ export function Plot({ days, values, format, label, read, inset = 0, children }:
   const width = W - left - right - 2 * inset, last = days.length - 1;
   const x = (i: number) => left + inset + (i * width) / Math.max(1, last);
   const y = (v: number) => top + ((high + pad - v) * (H - top - bottom)) / (high - low + 2 * pad);
-  const ticks = [0, 1, 2, 3].map((n) => low + ((high - low) * n) / 3);
+  const ticks = roundTicks(low - pad / 2, high + pad / 2);
   const every = Math.ceil(days.length / 6);
   const clamp = (i: number) => Math.max(0, Math.min(last, i));
   const point = (e: React.PointerEvent<SVGSVGElement>) => {
