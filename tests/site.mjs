@@ -27,7 +27,7 @@ const base = `http://localhost:${server.address().port}`;
 const cases = readdirSync(join(root, 'projects')).filter((d) => existsSync(join(root, 'projects', d, 'index.html')));
 const site = 'https://iooanalytics.com';
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-const pages = ['/', '/about/', '/resume/', '/projects/', '/contact/', ...cases.map((d) => `/projects/${d}/`)];
+const pages = ['/', '/about/', '/resume/', '/projects/', '/contact/', '/forecasts/', ...cases.map((d) => `/projects/${d}/`)];
 const links = new Set();
 const titles = new Set();
 
@@ -94,6 +94,14 @@ await page.goto(base, { waitUntil: 'networkidle' });
 await page.click('[role=tab]:nth-child(2)');
 await page.keyboard.press('ArrowRight');
 if (!(await page.getAttribute('[role=tab]:nth-child(3)', 'aria-selected').then((v) => v === 'true'))) problems.push('dashboard tabs ignore the arrow keys');
+
+await page.goto(`${base}/forecasts/`, { waitUntil: 'networkidle' });
+const firstStock = await page.textContent('.forecasts .stats');
+await page.click('.forecasts .tabs button:nth-child(2)');
+if (firstStock === (await page.textContent('.forecasts .stats'))) problems.push('choosing a stock does not change the figures');
+await page.focus('.plot');
+if (!(await page.isVisible('.tooltip'))) problems.push('the forecast chart does not show values on keyboard focus');
+await page.screenshot({ path: 'test-results/forecast-tooltip.png' });
 
 await page.setViewportSize({ width: 375, height: 812 });
 await page.click('.profile-toggle');

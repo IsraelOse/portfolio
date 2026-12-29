@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Rebuilds the forecast page. The pipeline has no fixed finish time, so this checks three times.
+  schedule:
+    - cron: '17 12,17,21 * * 1-6'
 
 permissions:
   contents: read

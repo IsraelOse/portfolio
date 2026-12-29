@@ -57,7 +57,7 @@ export default async function CaseStudy({ params }: Props) {
               <div><dt>Scope</dt><dd>{p.badges.join(', ')}</dd></div>
               <div><dt>Tools</dt><dd><ul className="pills pills-line">{p.tools.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
               <div><dt>Code</dt><dd><ExternalLink href={repoUrl(p)}>github.com/IsraelOse/{p.repo}</ExternalLink></dd></div>
-              {p.liveUrl && <div><dt>Live</dt><dd><ExternalLink href={p.liveUrl}>Open the app</ExternalLink></dd></div>}
+              {p.liveUrl && <div><dt>Live</dt><dd>{p.liveUrl.startsWith('/') ? <Link href={p.liveUrl}>See the live forecasts</Link> : <ExternalLink href={p.liveUrl}>Open the app</ExternalLink>}</dd></div>}
             </dl>
           </section>
           {(p.problem || p.data) && (

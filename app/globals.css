@@ -412,3 +412,36 @@ main:focus { outline: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .project:hover, .project:focus-within, .logos li:hover, .btn:hover { transform: none; }
 }
+
+/* Live forecasts */
+.notice { margin-top: 20px; padding: 12px 16px; border: 1px solid var(--tint-line); border-radius: 12px; background: var(--tint); }
+.forecasts .stats { margin-top: 16px; }
+.after-stats { margin-top: 16px; }
+.forecast-chart { margin-top: 22px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 8px; font-size: 0.8125rem; color: var(--text-secondary); }
+.key { display: inline-block; width: 16px; height: 3px; margin-right: 8px; border-radius: 2px; vertical-align: middle; }
+.key-actual { background: #257de0; }
+.key-forecast { background: #b87f2d; }
+.plot { position: relative; }
+.plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.plot text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+.gridline { stroke: #e7e7e7; }
+.crosshair { stroke: #8d919b; }
+.line-actual, .line-forecast { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.line-actual { stroke: #257de0; }
+.line-forecast { stroke: #b87f2d; }
+.dot-actual, .dot-forecast { stroke: #fff; stroke-width: 2; }
+.dot-actual { fill: #257de0; }
+.dot-forecast { fill: #b87f2d; }
+.tooltip { position: absolute; top: 8px; padding: 8px 12px; border: 1px solid var(--card-line); border-radius: 10px; background: #fff; box-shadow: var(--shadow-small); font-size: 0.8125rem; white-space: nowrap; pointer-events: none; }
+.forecast-chart details { margin-top: 12px; }
+.forecast-chart summary { padding: 6px 0; font-weight: 500; color: var(--accent-ink); cursor: pointer; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.table-wrap th, .table-wrap td { padding: 9px 10px; border-bottom: 1px solid var(--card-line); text-align: right; white-space: nowrap; }
+.table-wrap th { font-weight: 500; color: var(--text); }
+.table-wrap th:first-child { text-align: left; }
+@media (max-width: 700px) {
+  .plot text { font-size: 19px; }
+  .table-wrap th, .table-wrap td { padding: 9px 6px; }
+}

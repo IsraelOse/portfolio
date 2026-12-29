@@ -21,7 +21,6 @@ Missing contact links, the resume PDF and unapproved projects are left out rathe
 ## 7. Publish only from GitHub Actions
 A Windows build of Next.js 16.5.3 saved the page-preload files under the wrong names, which caused 404 errors in the browser. Builds for the live site run on Linux.
 
-
 ## 8. Profile sidebar and page panel
 From 1,100 pixels wide, the profile card is a sidebar that stays in view and each page sits in one white panel with the menu in its corner. Below that the profile folds into a bar, and on phones the menu moves to the bottom of the screen. The accent stays orange-gold.
 
@@ -39,3 +38,6 @@ Workflow actions are pinned to exact commits, so a changed release tag cannot al
 
 ## 13. Weekly check of the live site
 `live-check.yml` tests the published site for HTTPS, the certificate's expiry date, search settings and known package vulnerabilities. GitHub reports a failure by email.
+
+## 14. Live forecasts without a server
+The Prophet pipeline runs once a day in its own repository and publishes `forecasts.json` on a `forecast-data` branch. This site reads that file while it is built, and a schedule rebuilds it. Visitors' browsers contact no other service. If the file is missing or malformed, the build fails and the last good version stays online.
