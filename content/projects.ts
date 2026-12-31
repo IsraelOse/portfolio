@@ -222,7 +222,6 @@ export const projects: Project[] = [
       'Equal weighting had the highest observed annual growth rate, 10.04%, and Sharpe ratio, 0.4926.',
     ],
     limits: 'Industry portfolios are not directly tradable, trading costs are illustrative, and past performance does not guarantee future results. This is an academic prototype.',
-    hidden: true,
     liveUrl: 'https://robust-portfolio-optimization.streamlit.app/',
     visuals: [
       { src: '/images/robust-wealth.webp', alt: 'Line chart of net wealth from 2000 to 2025 for five portfolio strategies on a log scale', caption: 'Net wealth by strategy, 2000 to 2025' },
@@ -275,16 +274,16 @@ export const projects: Project[] = [
     repo: 'Markowitz-portfolio-optimisation',
     title: 'Portfolio Forecasting App',
     categories: ['Forecasting', 'Optimization', 'Data engineering'],
-    summary: 'A Python pipeline that forecasts asset prices with Prophet, optimizes portfolio weights and publishes the results on this site every day.',
+    summary: 'A live test of whether better forecasts and strict risk limits can beat simply holding equal amounts of every stock. It is being rebuilt as five models.',
     badges: [
       'Prophet price forecasting',
       'Markowitz optimization',
       'Daily live results',
     ],
     tools: ['Python', 'Prophet', 'SciPy', 'Supabase', 'Streamlit', 'Poetry', 'CircleCI'],
-    work: null,
+    work: 'Personal',
     featured: true,
-    problem: 'Choose portfolio weights using forecast prices while balancing expected return against risk.',
+    problem: 'In an earlier group study, equal weights beat every optimized portfolio. This personal project asks whether better forecasts and stricter risk limits can close that gap.',
     data: 'Historical daily asset prices. It follows 12 US-listed stocks, with data starting in 2024.',
     approach: [
       'Fit Prophet to each price history and forecast the next trading day.',
@@ -292,6 +291,7 @@ export const projects: Project[] = [
       'Solve for long-only weights with the SciPy SLSQP solver, with adjustable risk aversion and minimum allocation.',
       'Save results to Supabase every day, then publish the forecasts and weights on this site.',
       'Backtest against assuming no price change.',
+      'Next: a new portfolio model with risk, position and sector limits, then five forecasting models tested against each other.',
     ],
     findings: [
       'The backtest covered 720 next-day forecasts. The average miss was 2.36%, against 2.28% for assuming no change.',

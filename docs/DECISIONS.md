@@ -47,3 +47,12 @@ IO asked for "Live Analytics Project" to blink red in the menu. It swaps red and
 
 ## 16. Resume from LinkedIn's export
 LinkedIn does not let ordinary websites read a member's jobs or education, and copying the profile page automatically breaks its rules. The Resume page reads `Positions.csv` and `Education.csv` from LinkedIn's own data export instead. Without `Positions.csv` there is no Experience section, and without `Education.csv` the list in `content/site.ts` is used.
+
+## 17. The forecast page tells a story
+Reviewers could not tell what the page showed or why. It now runs from the group study that inspired the project, through the first version and its problems, to the mathematical model, the five planned models and the results. The first version's charts are kept in a section that opens on request.
+
+## 18. Simulated accounts
+The pipeline repository publishes `accounts.json` on its `account-data` branch, and this site reads it while it is built. The accounts section stays hidden until that file exists. The calendar shows each day's percentage and dollar amount as well as a colour, so it does not depend on telling red from green. Set `ACCOUNTS_FILE` to a local file to preview it.
+
+## 19. Formulas in MathML
+Browsers draw MathML themselves, so the formulas need no library and no extra font.

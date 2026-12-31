@@ -96,12 +96,23 @@ await page.keyboard.press('ArrowRight');
 if (!(await page.getAttribute('[role=tab]:nth-child(3)', 'aria-selected').then((v) => v === 'true'))) problems.push('dashboard tabs ignore the arrow keys');
 
 await page.goto(`${base}/forecasts/`, { waitUntil: 'networkidle' });
-const firstStock = await page.textContent('.forecasts [aria-live] .stats');
-await page.click('.forecasts .tabs button:nth-child(2)');
-if (firstStock === (await page.textContent('.forecasts [aria-live] .stats'))) problems.push('choosing a stock does not change the figures');
+await page.click('.first-version summary');
+const firstStock = await page.textContent('.first-version [aria-live] .stats');
+await page.click('.first-version .tabs button:nth-child(2)');
+if (firstStock === (await page.textContent('.first-version [aria-live] .stats'))) problems.push('choosing a stock does not change the figures');
 await page.focus('#returns-chart .plot');
 if (!(await page.isVisible('.tooltip'))) problems.push('the forecast chart does not show values on keyboard focus');
 await page.locator('#returns-chart').screenshot({ path: 'test-results/forecast-tooltip.png' });
+if (await page.locator('#calendar').count()) {
+  const cash = await page.textContent('#accounts .stats');
+  await page.click('#accounts .tabs button:nth-child(2)');
+  if (cash === (await page.textContent('#accounts .stats'))) problems.push('choosing an account does not change the figures');
+  if (await page.isEnabled('.calendar-bar button:first-child')) {
+    const month = await page.textContent('.calendar-bar p');
+    await page.click('.calendar-bar button:first-child');
+    if (month === (await page.textContent('.calendar-bar p'))) problems.push('the calendar does not change month');
+  }
+}
 
 await page.setViewportSize({ width: 375, height: 812 });
 await page.click('.profile-toggle');
