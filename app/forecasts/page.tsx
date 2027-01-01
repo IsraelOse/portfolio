@@ -6,6 +6,7 @@ import { ExternalLink } from '@/components/ExternalLink';
 import { ForecastExplorer } from '@/components/ForecastExplorer';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
+import { ModelOneResults } from '@/components/ModelOneResults';
 import { PageHero } from '@/components/PageHero';
 import { Performance } from '@/components/Performance';
 import { PortfolioModel } from '@/components/PortfolioModel';
@@ -25,7 +26,7 @@ const code = 'https://github.com/IsraelOse/Markowitz-portfolio-optimisation';
 const skills = ['Forecasting', 'Optimization', 'Backtesting', 'Risk measurement', 'Data pipelines', 'Automated testing'];
 const tools = ['Python', 'Prophet', 'CVXPY', 'SciPy', 'Supabase', 'GitHub Actions', 'CircleCI', 'Next.js'];
 const models = [
-  { name: 'Prophet, with the new portfolio model', text: 'Was the first version held back by its forecasts or by how it split the money?', status: 'In progress' },
+  { name: 'Prophet, with the new portfolio model', text: 'Was the first version held back by its forecasts or by how it split the money?', status: 'Tested' },
   { name: 'Volatility model', text: 'Is it easier to forecast risk than price?', status: 'Planned' },
   { name: 'Factor model', text: 'Do momentum, reversal and volatility separate stronger stocks from weaker ones?', status: 'Planned' },
   { name: 'Gradient boosting', text: 'Does machine learning add anything after costs? This model also learns from older stocks to help with newer ones.', status: 'Planned' },
@@ -42,7 +43,7 @@ export default async function Forecasts() {
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: 'Live stock forecasts', path: '/forecasts/' }])} />
       <PageHero eyebrow="Live analytics project" title="Can forecasting beat simply holding the stocks?" text="A personal project that forecasts stocks, chooses a portfolio with a mathematical model, and reports the results every trading day, good or bad.">
         <div className="actions">
-          {accounts ? <a className="btn btn-primary" href="#accounts">See the results</a> : <a className="btn btn-primary" href="#model">See the model</a>}
+          {accounts ? <a className="btn btn-primary" href="#accounts">See the results</a> : <a className="btn btn-primary" href="#model-1">See the results</a>}
           <ExternalLink className="btn" href={code}><Icon name="github" size={16} /> View the code</ExternalLink>
         </div>
       </PageHero>
@@ -103,6 +104,11 @@ export default async function Forecasts() {
           <p>Every model answers one question and has to beat the one before it, equal weights, and assuming no change.</p>
           <ol className="ladder">{models.map((m, i) => <li key={m.name}><span aria-hidden="true">{i + 1}</span><div><strong>{m.name}</strong><p>{m.text}</p></div><ul className="pills"><li className={m.status === 'Planned' ? undefined : 'pill-accent'}>{m.status}</li></ul></li>)}</ol>
           <p className="after-stats">Trying five models makes it easier to find one that looks good by luck. To guard against that, the models are tuned only on 2016 to 2022. Later prices stay locked away and are used once, after all five are finished.</p>
+        </section>
+
+        <section className="case-section" id="model-1">
+          <h2>Model 1: what Prophet could and could not do</h2>
+          <ModelOneResults />
         </section>
 
         {accounts && (

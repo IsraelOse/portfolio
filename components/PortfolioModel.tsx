@@ -26,11 +26,11 @@ const inputs: [string, string][] = [
   [`${bold('A')}${o(',')}${i('k')}`, 'Size of the forecast errors, and how cautious to be about them'],
   [i('γ'), 'How strongly risk is avoided'],
   [`${sub('r', i('f'))}${o(',')}${sub('r', i('b'))}`, 'Interest earned on cash, and paid on loans'],
-  [`${i('κ')}${o(',')}${i('H')}`, 'Cost per dollar traded, and rebalances per year'],
+  [`${i('κ')}${o(',')}${i('H')}`, 'Cost per dollar traded, and how many times a year a holding is replaced'],
 ];
 const constraints: [string, string, string][] = [
   ['Money adds up', `${sum}${wi}${o('+')}${i('h')}${o('−')}${i('b')}${o('=')}${n('1')}`, 'Stocks plus cash, minus any loan, equal the whole account.'],
-  ['Risk limit', `<msqrt>${risk}</msqrt>${o('≤')}${star}`, 'Yearly volatility stays under 10%, or 15% in the margin account.'],
+  ['Risk limit', `<msqrt>${risk}</msqrt>${o('≤')}${star}`, 'Estimated yearly volatility stays under 10%, or 15% in the margin account.'],
   ['Borrowing limit', `${n('0')}${o('≤')}${i('b')}${o('≤')}${i('G')}${o('−')}${n('1')}`, 'None in the cash account. Up to 50% of equity in the margin account.'],
   ['Smallest position', `${wi}${o('≥')}${n('1%')}${o('·')}${yi}`, 'A stock is either left out or worth holding.'],
   ['Largest position', `${wi}${o('≤')}<mi>min</mi>${o('(')}${n('10%')}${o(',')}<mfrac><mrow>${n('0.25')}${star}</mrow>${sub('σ', i('i'))}</mfrac>${o(')')}${o('·')}${yi}`, 'Riskier stocks get a lower maximum.'],
