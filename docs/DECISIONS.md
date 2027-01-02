@@ -56,3 +56,6 @@ The pipeline repository publishes `accounts.json` on its `account-data` branch, 
 
 ## 19. Formulas in MathML
 Browsers draw MathML themselves, so the formulas need no library and no extra font.
+
+## 20. Full reports as PDF
+The Model 1 report is served from `public/reports`. Each later model can add its own file there, linked from its section of the forecast page.

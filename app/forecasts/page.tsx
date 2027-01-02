@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/forecasts/' },
 };
 
+const report = '/reports/model-1-report.pdf';
 const code = 'https://github.com/IsraelOse/Markowitz-portfolio-optimisation';
 const skills = ['Forecasting', 'Optimization', 'Backtesting', 'Risk measurement', 'Data pipelines', 'Automated testing'];
 const tools = ['Python', 'Prophet', 'CVXPY', 'SciPy', 'Supabase', 'GitHub Actions', 'CircleCI', 'Next.js'];
@@ -44,6 +45,7 @@ export default async function Forecasts() {
       <PageHero eyebrow="Live analytics project" title="Can forecasting beat simply holding the stocks?" text="A personal project that forecasts stocks, chooses a portfolio with a mathematical model, and reports the results every trading day, good or bad.">
         <div className="actions">
           {accounts ? <a className="btn btn-primary" href="#accounts">See the results</a> : <a className="btn btn-primary" href="#model-1">See the results</a>}
+          <ExternalLink className="btn" href={report}><Icon name="file" size={16} /> Full report (PDF)</ExternalLink>
           <ExternalLink className="btn" href={code}><Icon name="github" size={16} /> View the code</ExternalLink>
         </div>
       </PageHero>
@@ -109,6 +111,7 @@ export default async function Forecasts() {
         <section className="case-section" id="model-1">
           <h2>Model 1: what Prophet could and could not do</h2>
           <ModelOneResults />
+          <p className="see-all"><ExternalLink href={report}>Read the full report on Model 1 (PDF) <Icon name="right" size={16} /></ExternalLink></p>
         </section>
 
         {accounts && (
